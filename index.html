@@ -4,839 +4,357 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="RentShare" />
-  <meta name="theme-color" content="#2563eb" />
   <title>RentShare</title>
   <style>
-    :root {
-      --bg: #f3f5f8;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --success: #059669;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --input-bg: #f9fafb;
-    }
-    [data-theme="dark"] {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-      --primary: #3b82f6;
-      --primary-soft: #1e3a8a;
-      --success: #34d399;
-      --danger: #f87171;
-      --danger-soft: #450a0a;
-      --input-bg: #0f172a;
-    }
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 20px) + 28px);
-    }
-    .container { max-width: 1140px; margin: 0 auto; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
-    .ver-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    @media (min-width: 900px) {
-      .layout { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .card-head h2 { margin: 0; font-size: 1.08rem; }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
-    label.field-label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    input, select, textarea {
-      background: var(--input-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 16px;
-      min-height: 42px;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--primary);
-      border-color: transparent;
-    }
-    .grow { flex: 1; min-width: 120px; }
-    .w-amount { width: 125px; }
-    .w-pct { width: 82px; text-align: right; }
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      min-height: 40px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-user-select: none;
-      user-select: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    button:active { opacity: 0.75; transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-soft { background: var(--primary-soft); color: var(--primary); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); padding: 8px 12px; }
-    .btn-sm { padding: 7px 11px; min-height: 36px; font-size: 0.84rem; }
-    .pill-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-    }
-    .pill-check input { width: 18px; height: 18px; min-height: auto; margin: 0; }
-    .bill-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .custom-split-panel {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .summary-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-    }
-    .summary-banner .big { font-size: 1.4rem; font-weight: 800; }
-    .invoice-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      margin-bottom: 16px;
-    }
-    .invoice-table th {
-      text-align: left;
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      padding: 8px 6px;
-      border-bottom: 2px solid var(--border);
-    }
-    .invoice-table td {
-      padding: 9px 6px;
-      border-bottom: 1px solid var(--border);
-    }
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .mate-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .mate-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 6px;
-    }
-    .mate-name { font-size: 1.05rem; font-weight: 700; }
-    .mate-due { font-size: 1.2rem; font-weight: 800; color: var(--success); }
-    .mate-lines { margin: 6px 0 12px; padding-left: 18px; color: var(--muted); font-size: 0.86rem; }
-    .mate-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .muted { color: var(--muted); font-size: 0.84rem; }
-    .warn { color: var(--danger); font-size: 0.8rem; font-weight: 600; }
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 999;
-    }
-    .toast.show { opacity: 1; }
-
-    @media print {
-      body { background: #ffffff; color: #000000; padding: 0; }
-      .no-print { display: none !important; }
-      .layout { display: block; }
-      .card { border: none; box-shadow: none; padding: 0; }
-      .mate-actions { display: none !important; }
-    }
+    :root { --bg:#f3f5f8; --card:#fff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --primary:#2563eb; --soft:#eff6ff; --ok:#059669; --danger:#dc2626; --danger-bg:#fef2f2; --in:#f9fafb; }
+    [data-theme="dark"] { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --border:#334155; --primary:#3b82f6; --soft:#1e3a8a; --ok:#34d399; --danger:#f87171; --danger-bg:#450a0a; --in:#0f172a; }
+    * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:calc(env(safe-area-inset-top,12px) + 12px) 16px 40px; }
+    .wrap { max-width:1100px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:8px; }
+    .brand h1 { margin:0; font-size:1.4rem; }
+    .badge { font-size:.75rem; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--soft); color:var(--primary); }
+    .bar { display:flex; gap:8px; flex-wrap:wrap; }
+    .grid { display:grid; grid-template-columns:1fr; gap:18px; }
+    @media (min-width:900px) { .grid { grid-template-columns:1.15fr .85fr; align-items:start; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+    .head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+    .head h2 { margin:0; font-size:1.05rem; }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+    input { background:var(--in); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:16px; min-height:42px; }
+    .grow { flex:1; min-width:120px; }
+    .amt { width:120px; }
+    .pct { width:78px; text-align:right; }
+    button { border:0; border-radius:10px; padding:9px 13px; min-height:38px; font-size:.88rem; font-weight:600; cursor:pointer; touch-action:manipulation; }
+    button:active { opacity:.75; }
+    .btn-p { background:var(--primary); color:#fff; }
+    .btn-s { background:var(--soft); color:var(--primary); }
+    .btn-o { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .btn-d { background:var(--danger-bg); color:var(--danger); }
+    .box { border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; }
+    .split-row { margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .banner { display:flex; justify-content:space-between; align-items:center; background:var(--soft); color:var(--primary); padding:14px; border-radius:12px; margin-bottom:14px; }
+    .big { font-size:1.35rem; font-weight:800; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; margin-bottom:14px; }
+    th { text-align:left; color:var(--muted); font-size:.78rem; padding:7px 4px; border-bottom:2px solid var(--border); }
+    td { padding:8px 4px; border-bottom:1px solid var(--border); }
+    .num { text-align:right; font-variant-numeric:tabular-nums; }
+    .mate { border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; }
+    .mtop { display:flex; justify-content:space-between; align-items:baseline; font-weight:700; margin-bottom:6px; }
+    .due { font-size:1.15rem; color:var(--ok); }
+    .lines { margin:6px 0 10px; padding-left:18px; color:var(--muted); font-size:.86rem; }
+    .muted { color:var(--muted); font-size:.84rem; }
+    .err { background:#fee2e2; color:#991b1b; padding:10px 14px; border-radius:10px; margin-bottom:14px; display:none; font-size:.85rem; }
+    .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#111827; color:#fff; padding:10px 16px; border-radius:999px; font-size:.86rem; opacity:0; pointer-events:none; transition:opacity .2s; z-index:999; }
+    .toast.show { opacity:1; }
+    @media print { body{background:#fff;color:#000;padding:0;} .no-print{display:none!important;} .grid{display:block;} .card{border:0;padding:0;} }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
+    <div id="errBox" class="err"></div>
     <header class="no-print">
       <div class="brand">
-        <span style="font-size: 1.6rem;">🏠</span>
+        <span style="font-size:1.5rem">🏠</span>
         <h1>RentShare</h1>
-        <span class="ver-badge" id="statusBadge">v4 Ready</span>
+        <span class="badge">v5 Live</span>
       </div>
-      <div class="toolbar">
-        <button type="button" class="btn-soft btn-sm" id="btnLoadTpl">Load Template</button>
-        <button type="button" class="btn-outline btn-sm" id="btnSaveTpl">Save Template</button>
-        <button type="button" class="btn-outline btn-sm" id="btnNewMonth">New Month</button>
-        <button type="button" class="btn-outline btn-sm" id="themeBtn">🌙 Dark</button>
+      <div class="bar">
+        <button type="button" class="btn-s" id="btnLoad">Load Template</button>
+        <button type="button" class="btn-o" id="btnSave">Save Template</button>
+        <button type="button" class="btn-o" id="btnNew">New Month</button>
+        <button type="button" class="btn-o" id="btnTheme">🌙 Dark</button>
       </div>
     </header>
-
-    <div class="layout">
-      <!-- Editor Column -->
+    <div class="grid">
       <div class="no-print">
         <div class="card">
-          <div class="card-head">
-            <h2>1. Invoice Period &amp; Payment Notes</h2>
-          </div>
+          <div class="head"><h2>1. Period &amp; Notes</h2></div>
           <div class="row">
-            <div style="width: 155px;">
-              <label class="field-label" for="monthInput">Month (YYYY-MM)</label>
-              <input id="monthInput" type="month" />
-            </div>
-            <div class="grow">
-              <label class="field-label" for="notesInput">Payment Note / e-Transfer Info</label>
-              <input id="notesInput" type="text" placeholder="e.g., Interac e-Transfer to..." />
-            </div>
+            <input id="monthIn" type="month" style="width:160px" />
+            <input id="notesIn" class="grow" placeholder="Payment note / e-Transfer info" />
           </div>
         </div>
-
         <div class="card">
-          <div class="card-head">
+          <div class="head">
             <h2>2. Roommates (<span id="rmCount">0</span>)</h2>
-            <button type="button" class="btn-primary btn-sm" id="btnAddRoommate">+ Add Roommate</button>
+            <button type="button" class="btn-p" id="btnAddRm">+ Add Roommate</button>
           </div>
-          <div id="roommatesContainer"></div>
+          <div id="rmList"></div>
         </div>
-
         <div class="card">
-          <div class="card-head">
+          <div class="head">
             <h2>3. Bill Items</h2>
-            <button type="button" class="btn-primary btn-sm" id="btnAddItem">+ Add Item</button>
+            <button type="button" class="btn-p" id="btnAddItem">+ Add Item</button>
           </div>
-          <div id="itemsContainer"></div>
+          <div id="itemList"></div>
         </div>
       </div>
-
-      <!-- Invoice Preview Column -->
       <div>
         <div class="card">
-          <div class="card-head">
-            <h2>Invoice Preview — <span id="previewMonth"></span></h2>
-            <div class="toolbar no-print">
-              <button type="button" class="btn-outline btn-sm" id="btnPrint">🖨️ PDF / Print</button>
-              <button type="button" class="btn-primary btn-sm" id="btnShareSummary">📤 Share</button>
+          <div class="head">
+            <h2>Invoice — <span id="prevMonth"></span></h2>
+            <div class="bar no-print">
+              <button type="button" class="btn-o" id="btnPrint">🖨️ PDF</button>
+              <button type="button" class="btn-p" id="btnShareAll">📤 Share</button>
             </div>
           </div>
-
-          <div class="summary-banner">
-            <div>
-              <div style="font-size: 0.8rem; font-weight: 600;">Total Bills</div>
-              <div class="muted" id="sharedSubtitle">Shared: $0.00</div>
-            </div>
+          <div class="banner">
+            <div><div style="font-size:.8rem;font-weight:700">Total Bills</div><div class="muted" id="sharedSub">Shared: $0.00</div></div>
             <div class="big" id="grandTotal">$0.00</div>
           </div>
-
-          <table class="invoice-table">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th class="num">Amount</th>
-                <th>Split</th>
-              </tr>
-            </thead>
-            <tbody id="previewTableBody"></tbody>
+          <table>
+            <thead><tr><th>Item</th><th class="num">Amount</th><th>Split</th></tr></thead>
+            <tbody id="prevBody"></tbody>
           </table>
-
-          <h3 style="margin: 16px 0 10px; font-size: 1rem;">Amount Owed</h3>
-          <div id="roommateBreakdowns"></div>
+          <h3 style="margin:12px 0 8px;font-size:1rem">Amount Owed</h3>
+          <div id="mateList"></div>
         </div>
       </div>
     </div>
   </div>
-
-  <div class="toast" id="toast"></div>
-
+  <div id="toast" class="toast"></div>
   <script>
+    window.onerror = function (msg, url, line) {
+      var b = document.getElementById("errBox");
+      if (b) { b.style.display = "block"; b.textContent = "Error: " + msg + " (line " + line + ")"; }
+    };
     (function () {
-      var STATE_KEY = "rentshare_pwa_state_v4";
-      var TEMPLATE_KEY = "rentshare_pwa_template_v4";
-
-      function cloneObj(obj) {
-        return JSON.parse(JSON.stringify(obj));
+      var SKEY = "rs_state_v5", TKEY = "rs_tpl_v5";
+      function ym() {
+        var d = new Date(), m = String(d.getMonth() + 1);
+        return d.getFullYear() + "-" + (m.length < 2 ? "0" + m : m);
       }
-
-      function currentYearMonth() {
-        var d = new Date();
-        var m = String(d.getMonth() + 1);
-        if (m.length < 2) m = "0" + m;
-        return d.getFullYear() + "-" + m;
-      }
-
-      var defaultInvoice = {
-        month: currentYearMonth(),
+      var defaults = {
+        month: ym(),
         notes: "Please send your share by the 1st of the month.",
-        roommates: [
-          { id: "rm-1", name: "Me", email: "" },
-          { id: "rm-2", name: "Cindy", email: "" }
-        ],
+        roommates: [{ id: "r1", name: "Me", email: "" }, { id: "r2", name: "Cindy", email: "" }],
         items: [
-          { id: "it-1", name: "Rent", amount: 1725.00, isShared: true, customSplit: {} },
-          { id: "it-2", name: "Parking", amount: 45.00, isShared: true, customSplit: {} },
-          { id: "it-3", name: "Shaw Internet", amount: 68.80, isShared: true, customSplit: {} },
-          { id: "it-4", name: "House Insurance", amount: 14.02, isShared: true, customSplit: {} },
-          { id: "it-5", name: "Apple TV", amount: 5.99, isShared: true, customSplit: {} }
+          { id: "i1", name: "Rent", amount: 1725, isShared: true, split: {} },
+          { id: "i2", name: "Parking", amount: 45, isShared: true, split: {} },
+          { id: "i3", name: "Shaw Internet", amount: 68.80, isShared: true, split: {} },
+          { id: "i4", name: "House Insurance", amount: 14.02, isShared: true, split: {} },
+          { id: "i5", name: "Apple TV", amount: 5.99, isShared: true, split: {} }
         ]
       };
+      function read(k) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+      function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      var inv = read(SKEY) || JSON.parse(JSON.stringify(defaults));
+      if (!Array.isArray(inv.roommates)) inv.roommates = [];
+      if (!Array.isArray(inv.items)) inv.items = [];
 
-      function loadSaved(key) {
-        try {
-          var raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : null;
-        } catch (e) {
-          return null;
-        }
-      }
-
-      var invoice = loadSaved(STATE_KEY) || loadSaved("rentshare_pwa_state_v2") || loadSaved("rentshare_pwa_state_v1") || cloneObj(defaultInvoice);
-
-      function persist() {
-        try {
-          localStorage.setItem(STATE_KEY, JSON.stringify(invoice));
-        } catch (e) {}
-      }
-
-      function showToast(msg) {
+      function toast(t) {
         var el = document.getElementById("toast");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("show");
-        setTimeout(function () {
-          el.classList.remove("show");
-        }, 2200);
+        el.textContent = t; el.classList.add("show");
+        setTimeout(function () { el.classList.remove("show"); }, 2000);
       }
-
-      function applyTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        var btn = document.getElementById("themeBtn");
-        if (btn) btn.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+      function money(n) { return "$" + (Number(n) || 0).toFixed(2); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
+      function save() { write(SKEY, inv); }
 
-      function toggleTheme() {
-        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        applyTheme(next);
-        try { localStorage.setItem("rentshare_theme", next); } catch (e) {}
-      }
-
-      function saveMonthlyTemplate() {
-        try { localStorage.setItem(TEMPLATE_KEY, JSON.stringify(invoice)); } catch (e) {}
-        showToast("Saved current bills as Monthly Template");
-      }
-
-      function loadMonthlyTemplate() {
-        var tpl = loadSaved(TEMPLATE_KEY) || loadSaved("rentshare_pwa_template_v2") || loadSaved("rentshare_pwa_template_v1");
-        invoice = tpl ? cloneObj(tpl) : cloneObj(defaultInvoice);
-        invoice.month = currentYearMonth();
-        persist();
-        syncMetaInputs();
-        renderAll();
-        showToast("Loaded Monthly Template");
-      }
-
-      function newMonthReset() {
-        invoice.month = currentYearMonth();
-        invoice.items = [];
-        persist();
-        syncMetaInputs();
-        renderAll();
-        showToast("Started new month (roommates kept)");
-      }
-
-      function syncMetaInputs() {
-        document.getElementById("monthInput").value = invoice.month || currentYearMonth();
-        document.getElementById("notesInput").value = invoice.notes || "";
-      }
-
-      function addRoommate() {
-        invoice.roommates.push({ id: "rm-" + Date.now() + "-" + Math.floor(Math.random() * 1000), name: "", email: "" });
-        persist();
-        renderAll();
-        showToast("Roommate added");
-      }
-
-      function removeRoommate(id) {
-        invoice.roommates = invoice.roommates.filter(function (r) { return r.id !== id; });
-        invoice.items.forEach(function (item) {
-          if (item.customSplit) delete item.customSplit[id];
-        });
-        persist();
-        renderAll();
-      }
-
-      function addBillItem() {
-        invoice.items.push({
-          id: "it-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
-          name: "",
-          amount: 0,
-          isShared: true,
-          customSplit: {}
-        });
-        persist();
-        renderAll();
-        showToast("Bill item added");
-      }
-
-      function removeBillItem(id) {
-        invoice.items = invoice.items.filter(function (i) { return i.id !== id; });
-        persist();
-        renderAll();
-      }
-
-      function toggleCustomSplit(itemId) {
-        var item = invoice.items.find(function (i) { return i.id === itemId; });
-        if (!item) return;
-        var hasCustom = Object.keys(item.customSplit || {}).length > 0;
-        if (hasCustom) {
-          item.customSplit = {};
-        } else {
-          var evenPct = invoice.roommates.length > 0
-            ? Number((100 / invoice.roommates.length).toFixed(2))
-            : 100;
-          item.customSplit = {};
-          invoice.roommates.forEach(function (r) { item.customSplit[r.id] = evenPct; });
+      function renderRm() {
+        document.getElementById("rmCount").textContent = inv.roommates.length;
+        var el = document.getElementById("rmList");
+        if (!inv.roommates.length) { el.innerHTML = '<p class="muted">Tap + Add Roommate to start.</p>'; return; }
+        var h = "";
+        for (var i = 0; i < inv.roommates.length; i++) {
+          var r = inv.roommates[i];
+          h += '<div class="row" data-ri="' + i + '">' +
+            '<input class="grow r-name" placeholder="Name" value="' + esc(r.name) + '" />' +
+            '<input class="grow r-email" type="email" placeholder="Email (optional)" value="' + esc(r.email) + '" />' +
+            '<button type="button" class="btn-d" data-del-rm="' + esc(r.id) + '">✕</button></div>';
         }
-        persist();
-        renderAll();
-      }
-
-      function fmt(n) {
-        return "$" + (Number(n) || 0).toFixed(2);
-      }
-
-      function escapeHtml(str) {
-        return String(str == null ? "" : str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function renderRoommates() {
-        document.getElementById("rmCount").textContent = invoice.roommates.length;
-        var container = document.getElementById("roommatesContainer");
-        if (invoice.roommates.length === 0) {
-          container.innerHTML = '<p class="muted">No roommates added. Tap "+ Add Roommate" above.</p>';
-          return;
-        }
-        var html = "";
-        for (var idx = 0; idx < invoice.roommates.length; idx++) {
-          var r = invoice.roommates[idx];
-          html += '<div class="row" data-rm-idx="' + idx + '">' +
-            '<input class="grow rm-name-input" placeholder="Roommate name" value="' + escapeHtml(r.name) + '" />' +
-            '<input class="grow rm-email-input" type="email" placeholder="Email (optional)" value="' + escapeHtml(r.email) + '" />' +
-            '<button type="button" class="btn-danger btn-sm" data-action="remove-rm" data-id="' + escapeHtml(r.id) + '" aria-label="Remove">✕</button>' +
-          '</div>';
-        }
-        container.innerHTML = html;
+        el.innerHTML = h;
       }
 
       function renderItems() {
-        var container = document.getElementById("itemsContainer");
-        if (invoice.items.length === 0) {
-          container.innerHTML = '<p class="muted">No bill items yet. Tap "+ Add Item" above.</p>';
-          return;
-        }
-        var html = "";
-        for (var idx = 0; idx < invoice.items.length; idx++) {
-          var item = invoice.items[idx];
-          var customKeys = Object.keys(item.customSplit || {});
-          var isCustom = item.isShared && customKeys.length > 0;
-          var pctSum = 0;
-          for (var k = 0; k < customKeys.length; k++) {
-            pctSum += (Number(item.customSplit[customKeys[k]]) || 0);
-          }
-
-          var customInputs = "";
-          if (isCustom) {
-            customInputs += '<div class="custom-split-panel">';
-            for (var m = 0; m < invoice.roommates.length; m++) {
-              var r = invoice.roommates[m];
-              var val = item.customSplit[r.id] != null ? item.customSplit[r.id] : 0;
-              customInputs += '<div style="display:flex; align-items:center; gap:6px;">' +
-                '<span class="muted">' + escapeHtml(r.name || "Roommate") + ':</span>' +
-                '<input class="w-pct pct-input" type="number" step="0.1" min="0" max="100" data-item-id="' + escapeHtml(item.id) + '" data-rm-id="' + escapeHtml(r.id) + '" value="' + val + '" />' +
-                '<span class="muted">%</span>' +
-              '</div>';
+        var el = document.getElementById("itemList");
+        if (!inv.items.length) { el.innerHTML = '<p class="muted">Tap + Add Item to add a bill.</p>'; return; }
+        var h = "";
+        for (var i = 0; i < inv.items.length; i++) {
+          var it = inv.items[i], sp = it.split || {}, ks = Object.keys(sp), custom = it.isShared && ks.length > 0;
+          var panel = "";
+          if (custom) {
+            panel = '<div class="split-row">';
+            for (var j = 0; j < inv.roommates.length; j++) {
+              var r = inv.roommates[j];
+              panel += '<span class="muted">' + esc(r.name || "Rm") + ':</span>' +
+                '<input class="pct i-pct" type="number" step="0.1" data-iid="' + esc(it.id) + '" data-rid="' + esc(r.id) + '" value="' + (sp[r.id] != null ? sp[r.id] : 0) + '" />%';
             }
-            var warnText = Math.abs(pctSum - 100) > 0.05 ? ("Total: " + pctSum.toFixed(1) + "% (should equal 100%)") : "";
-            customInputs += '<span class="warn" id="warn-' + escapeHtml(item.id) + '">' + warnText + '</span></div>';
+            panel += '</div>';
           }
-
-          var rightControl = item.isShared && invoice.roommates.length > 0
-            ? '<button type="button" class="btn-outline btn-sm" data-action="toggle-split" data-id="' + escapeHtml(item.id) + '">' + (isCustom ? "Switch to Equal Split" : "Custom % Split") + '</button>'
-            : '<span class="muted">' + (item.isShared ? "" : "Not split") + '</span>';
-
-          html += '<div class="bill-box" data-item-idx="' + idx + '">' +
-            '<div class="row" style="margin-bottom: 6px;">' +
-              '<input class="grow item-name-input" placeholder="Bill name (e.g. Rent)" value="' + escapeHtml(item.name) + '" />' +
-              '<input class="w-amount item-amount-input" type="number" step="0.01" min="0" placeholder="0.00" value="' + item.amount + '" />' +
-              '<button type="button" class="btn-danger btn-sm" data-action="remove-item" data-id="' + escapeHtml(item.id) + '" aria-label="Delete">✕</button>' +
+          h += '<div class="box" data-ii="' + i + '">' +
+            '<div class="row" style="margin-bottom:6px">' +
+              '<input class="grow i-name" placeholder="Bill name" value="' + esc(it.name) + '" />' +
+              '<input class="amt i-amt" type="number" step="0.01" value="' + it.amount + '" />' +
+              '<button type="button" class="btn-d" data-del-it="' + esc(it.id) + '">✕</button>' +
             '</div>' +
-            '<div class="row" style="margin-bottom: 0; justify-content: space-between;">' +
-              '<label class="pill-check">' +
-                '<input type="checkbox" class="item-shared-check" ' + (item.isShared ? "checked" : "") + ' /> Shared Bill' +
-              '</label>' +
-              rightControl +
-            '</div>' +
-            customInputs +
-          '</div>';
+            '<div class="row" style="margin-bottom:0;justify-content:space-between">' +
+              '<label class="muted"><input type="checkbox" class="i-sh" style="min-height:auto" ' + (it.isShared ? "checked" : "") + ' /> Shared</label>' +
+              (it.isShared && inv.roommates.length ? '<button type="button" class="btn-o" data-tog-sp="' + esc(it.id) + '">' + (custom ? "Equal Split" : "Custom %") + '</button>' : '') +
+            '</div>' + panel + '</div>';
         }
-        container.innerHTML = html;
+        el.innerHTML = h;
       }
 
-      function computeSplitData() {
-        var total = 0;
-        var sharedTotal = 0;
-        for (var i = 0; i < invoice.items.length; i++) {
-          var amt = Number(invoice.items[i].amount) || 0;
-          total += amt;
-          if (invoice.items[i].isShared) sharedTotal += amt;
+      function calc() {
+        var tot = 0, sh = 0, n = inv.roommates.length, out = [];
+        for (var i = 0; i < inv.items.length; i++) {
+          var a = Number(inv.items[i].amount) || 0;
+          tot += a; if (inv.items[i].isShared) sh += a;
         }
-        var count = invoice.roommates.length;
-        var perRoommate = [];
-
-        for (var rIdx = 0; rIdx < invoice.roommates.length; rIdx++) {
-          var rm = invoice.roommates[rIdx];
-          var owed = 0;
-          var lines = [];
-          for (var j = 0; j < invoice.items.length; j++) {
-            var item = invoice.items[j];
-            if (!item.isShared || count === 0) continue;
-            var itemAmt = Number(item.amount) || 0;
-            var hasCustom = item.customSplit && Object.keys(item.customSplit).length > 0;
-            var share = 0;
-            if (hasCustom) {
-              var pct = Number(item.customSplit[rm.id]) || 0;
-              share = itemAmt * (pct / 100);
-            } else {
-              share = itemAmt / count;
-            }
-            owed += share;
-            lines.push({ name: item.name || "Untitled Item", share: share });
+        for (var r = 0; r < n; r++) {
+          var rm = inv.roommates[r], due = 0, lines = [];
+          for (var j = 0; j < inv.items.length; j++) {
+            var it = inv.items[j]; if (!it.isShared) continue;
+            var a2 = Number(it.amount) || 0, sp = it.split || {}, hasC = Object.keys(sp).length > 0;
+            var part = hasC ? a2 * ((Number(sp[rm.id]) || 0) / 100) : (a2 / n);
+            due += part; lines.push({ name: it.name || "Bill", amt: part });
           }
-          perRoommate.push({ roommate: rm, owed: Math.round(owed * 100) / 100, lines: lines });
+          out.push({ rm: rm, due: Math.round(due * 100) / 100, lines: lines });
         }
-
-        return { total: total, sharedTotal: sharedTotal, perRoommate: perRoommate };
+        return { tot: tot, sh: sh, out: out };
       }
 
-      function buildRoommateMessage(entry) {
-        var name = entry.roommate.name || "Roommate";
-        var lineStr = entry.lines.map(function (l) { return "- " + l.name + ": " + fmt(l.share); }).join("\n");
-        var noteStr = invoice.notes && invoice.notes.trim() ? "\n\n" + invoice.notes.trim() : "";
-        return "Hi " + name + ",\n\nHere is your RentShare breakdown for " + (invoice.month || "this month") + ":\n" + lineStr + "\n\nTotal Due: " + fmt(entry.owed) + noteStr;
+      function msgFor(e) {
+        var ls = e.lines.map(function (l) { return "- " + l.name + ": " + money(l.amt); }).join("\n");
+        return "Hi " + (e.rm.name || "Roommate") + ",\n\nRentShare (" + (inv.month || ym()) + "):\n" + ls + "\n\nTotal Due: " + money(e.due) + (inv.notes ? "\n\n" + inv.notes : "");
       }
 
-      function renderPreview() {
-        document.getElementById("previewMonth").textContent = invoice.month || currentYearMonth();
-        var data = computeSplitData();
-        document.getElementById("grandTotal").textContent = fmt(data.total);
-        document.getElementById("sharedSubtitle").textContent = "Shared: " + fmt(data.sharedTotal);
-
-        var tbody = document.getElementById("previewTableBody");
-        if (invoice.items.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="3" class="muted">No items added yet.</td></tr>';
-        } else {
-          var rowsHtml = "";
-          for (var i = 0; i < invoice.items.length; i++) {
-            var item = invoice.items[i];
-            var splitLabel = "Not shared";
-            if (item.isShared) {
-              var customKeys = Object.keys(item.customSplit || {});
-              if (customKeys.length > 0) {
-                splitLabel = invoice.roommates
-                  .map(function (r) { return (r.name || "Rm") + " " + (item.customSplit[r.id] != null ? item.customSplit[r.id] : 0) + "%"; })
-                  .join(" / ");
-              } else {
-                splitLabel = invoice.roommates.length > 0 ? "Equal (" + invoice.roommates.length + " ways)" : "Equal";
-              }
-            }
-            rowsHtml += '<tr>' +
-              '<td>' + escapeHtml(item.name || "Untitled") + '</td>' +
-              '<td class="num">' + fmt(item.amount) + '</td>' +
-              '<td class="muted">' + escapeHtml(splitLabel) + '</td>' +
-            '</tr>';
-          }
-          tbody.innerHTML = rowsHtml;
-        }
-
-        var bd = document.getElementById("roommateBreakdowns");
-        if (data.perRoommate.length === 0) {
-          bd.innerHTML = '<p class="muted">Add at least one roommate to see individual amounts owed.</p>';
-          return;
-        }
-
-        var cardsHtml = "";
-        for (var idx = 0; idx < data.perRoommate.length; idx++) {
-          var entry = data.perRoommate[idx];
-          var subject = encodeURIComponent("RentShare Invoice — " + (invoice.month || "Monthly"));
-          var body = encodeURIComponent(buildRoommateMessage(entry));
-          var mailHref = "mailto:" + encodeURIComponent(entry.roommate.email || "") + "?subject=" + subject + "&body=" + body;
-          var linesHtml = entry.lines.map(function (l) {
-            return "<li>" + escapeHtml(l.name) + ": " + fmt(l.share) + "</li>";
+      function renderPrev() {
+        document.getElementById("prevMonth").textContent = inv.month || ym();
+        var c = calc();
+        document.getElementById("grandTotal").textContent = money(c.tot);
+        document.getElementById("sharedSub").textContent = "Shared: " + money(c.sh);
+        var tb = document.getElementById("prevBody");
+        if (!inv.items.length) { tb.innerHTML = '<tr><td colspan="3" class="muted">No items yet.</td></tr>'; }
+        else {
+          tb.innerHTML = inv.items.map(function (it) {
+            var sp = it.split || {}, ks = Object.keys(sp);
+            var lbl = !it.isShared ? "Not shared" : (ks.length ? "Custom %" : "Equal (" + inv.roommates.length + ")");
+            return '<tr><td>' + esc(it.name || "Bill") + '</td><td class="num">' + money(it.amount) + '</td><td class="muted">' + esc(lbl) + '</td></tr>';
           }).join("");
-
-          cardsHtml += '<div class="mate-card">' +
-            '<div class="mate-top">' +
-              '<span class="mate-name">' + escapeHtml(entry.roommate.name || "Roommate") + '</span>' +
-              '<span class="mate-due">' + fmt(entry.owed) + '</span>' +
-            '</div>' +
-            '<ul class="mate-lines">' + linesHtml + '</ul>' +
-            '<div class="mate-actions no-print">' +
-              '<a href="' + mailHref + '" style="text-decoration:none;">' +
-                '<button type="button" class="btn-primary btn-sm">✉️ Email</button>' +
-              '</a>' +
-              '<button type="button" class="btn-soft btn-sm" data-action="share-one" data-idx="' + idx + '">📤 Share</button>' +
-              '<button type="button" class="btn-outline btn-sm" data-action="copy-one" data-idx="' + idx + '">📋 Copy</button>' +
-            '</div>' +
-          '</div>';
         }
-        bd.innerHTML = cardsHtml;
+        var ml = document.getElementById("mateList");
+        if (!c.out.length) { ml.innerHTML = '<p class="muted">Add a roommate to see split totals.</p>'; return; }
+        ml.innerHTML = c.out.map(function (e, idx) {
+          var sub = encodeURIComponent("RentShare " + (inv.month || ""));
+          var body = encodeURIComponent(msgFor(e));
+          return '<div class="mate"><div class="mtop"><span>' + esc(e.rm.name || "Roommate") + '</span><span class="due">' + money(e.due) + '</span></div>' +
+            '<ul class="lines">' + e.lines.map(function (l) { return '<li>' + esc(l.name) + ': ' + money(l.amt) + '</li>'; }).join("") + '</ul>' +
+            '<div class="bar no-print"><a href="mailto:' + encodeURIComponent(e.rm.email || "") + '?subject=' + sub + '&body=' + body + '" style="text-decoration:none"><button type="button" class="btn-p">✉️ Email</button></a>' +
+            '<button type="button" class="btn-s" data-share="' + idx + '">📤 Share</button><button type="button" class="btn-o" data-copy="' + idx + '">📋 Copy</button></div></div>';
+        }).join("");
       }
 
-      function shareText(title, text, fallbackMsg) {
-        if (navigator.share) {
-          navigator.share({ title: title, text: text }).catch(function () {});
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(fallbackMsg);
-          });
-        } else {
-          showToast("Select and copy text manually");
-        }
-      }
+      function all() { renderRm(); renderItems(); renderPrev(); }
 
-      function renderAll() {
-        renderRoommates();
-        renderItems();
-        renderPreview();
-      }
+      document.getElementById("btnAddRm").onclick = function () {
+        inv.roommates.push({ id: "r" + Date.now(), name: "", email: "" });
+        save(); all(); toast("Added roommate");
+      };
+      document.getElementById("btnAddItem").onclick = function () {
+        inv.items.push({ id: "i" + Date.now(), name: "", amount: 0, isShared: true, split: {} });
+        save(); all(); toast("Added bill item");
+      };
+      document.getElementById("btnSave").onclick = function () { write(TKEY, inv); toast("Template saved"); };
+      document.getElementById("btnLoad").onclick = function () {
+        inv = read(TKEY) || JSON.parse(JSON.stringify(defaults)); inv.month = ym();
+        save(); sync(); all(); toast("Template loaded");
+      };
+      document.getElementById("btnNew").onclick = function () {
+        inv.month = ym(); inv.items = []; save(); sync(); all(); toast("New month started");
+      };
+      document.getElementById("btnTheme").onclick = function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        this.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("rs_theme", next); } catch (e) {}
+      };
+      document.getElementById("btnPrint").onclick = function () { window.print(); };
+      document.getElementById("btnShareAll").onclick = function () {
+        var c = calc();
+        var txt = "RentShare (" + inv.month + ")\nTotal: " + money(c.tot) + "\n\n" + c.out.map(function (e) { return (e.rm.name || "Rm") + ": " + money(e.due); }).join("\n");
+        if (navigator.share) navigator.share({ title: "RentShare", text: txt }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Copied summary"); });
+      };
+      document.getElementById("monthIn").oninput = function () { inv.month = this.value; save(); renderPrev(); };
+      document.getElementById("notesIn").oninput = function () { inv.notes = this.value; save(); renderPrev(); };
 
-      // Bind static controls cleanly
-      document.getElementById("btnLoadTpl").addEventListener("click", loadMonthlyTemplate);
-      document.getElementById("btnSaveTpl").addEventListener("click", saveMonthlyTemplate);
-      document.getElementById("btnNewMonth").addEventListener("click", newMonthReset);
-      document.getElementById("themeBtn").addEventListener("click", toggleTheme);
-      document.getElementById("btnAddRoommate").addEventListener("click", addRoommate);
-      document.getElementById("btnAddItem").addEventListener("click", addBillItem);
-      document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
-      document.getElementById("btnShareSummary").addEventListener("click", function () {
-        var data = computeSplitData();
-        var lines = data.perRoommate.map(function (e) {
-          return (e.roommate.name || "Roommate") + ": " + fmt(e.owed);
-        }).join("\n");
-        var text = "RentShare Summary (" + invoice.month + ")\nTotal Bills: " + fmt(data.total) + "\n\n" + lines;
-        shareText("RentShare Summary — " + invoice.month, text, "Summary copied to clipboard");
+      document.getElementById("rmList").addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-del-rm]"); if (!b) return;
+        var id = b.getAttribute("data-del-rm");
+        inv.roommates = inv.roommates.filter(function (r) { return r.id !== id; });
+        inv.items.forEach(function (it) { if (it.split) delete it.split[id]; });
+        save(); all();
       });
-
-      document.getElementById("monthInput").addEventListener("input", function (e) {
-        invoice.month = e.target.value;
-        persist();
-        renderPreview();
-      });
-
-      document.getElementById("notesInput").addEventListener("input", function (e) {
-        invoice.notes = e.target.value;
-        persist();
-        renderPreview();
-      });
-
-      // Event delegation for Roommates container
-      var rmContainer = document.getElementById("roommatesContainer");
-      rmContainer.addEventListener("click", function (e) {
-        var btn = e.target.closest("button[data-action='remove-rm']");
-        if (btn) removeRoommate(btn.getAttribute("data-id"));
-      });
-      rmContainer.addEventListener("input", function (e) {
-        var row = e.target.closest(".row[data-rm-idx]");
-        if (!row) return;
-        var idx = Number(row.getAttribute("data-rm-idx"));
-        if (e.target.classList.contains("rm-name-input")) {
-          invoice.roommates[idx].name = e.target.value;
-          persist();
-          renderItems();
-          renderPreview();
-        } else if (e.target.classList.contains("rm-email-input")) {
-          invoice.roommates[idx].email = e.target.value;
-          persist();
-          renderPreview();
-        }
+      document.getElementById("rmList").addEventListener("input", function (ev) {
+        var row = ev.target.closest("[data-ri]"); if (!row) return;
+        var i = Number(row.getAttribute("data-ri"));
+        if (ev.target.classList.contains("r-name")) { inv.roommates[i].name = ev.target.value; save(); renderItems(); renderPrev(); }
+        if (ev.target.classList.contains("r-email")) { inv.roommates[i].email = ev.target.value; save(); renderPrev(); }
       });
 
-      // Event delegation for Items container
-      var itemsContainer = document.getElementById("itemsContainer");
-      itemsContainer.addEventListener("click", function (e) {
-        var btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        var action = btn.getAttribute("data-action");
-        var id = btn.getAttribute("data-id");
-        if (action === "remove-item") removeBillItem(id);
-        if (action === "toggle-split") toggleCustomSplit(id);
-      });
-      itemsContainer.addEventListener("change", function (e) {
-        if (e.target.classList.contains("item-shared-check")) {
-          var box = e.target.closest(".bill-box[data-item-idx]");
-          if (!box) return;
-          var idx = Number(box.getAttribute("data-item-idx"));
-          invoice.items[idx].isShared = e.target.checked;
-          persist();
-          renderAll();
-        }
-      });
-      itemsContainer.addEventListener("input", function (e) {
-        if (e.target.classList.contains("pct-input")) {
-          var itemId = e.target.getAttribute("data-item-id");
-          var rmId = e.target.getAttribute("data-rm-id");
-          var item = invoice.items.find(function (i) { return i.id === itemId; });
-          if (!item) return;
-          if (!item.customSplit) item.customSplit = {};
-          var num = parseFloat(e.target.value);
-          item.customSplit[rmId] = isNaN(num) ? 0 : num;
-          persist();
-          renderPreview();
-          var warnEl = document.getElementById("warn-" + itemId);
-          if (warnEl) {
-            var sum = Object.values(item.customSplit).reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
-            warnEl.textContent = Math.abs(sum - 100) > 0.05 ? ("Total: " + sum.toFixed(1) + "% (should equal 100%)") : "";
+      document.getElementById("itemList").addEventListener("click", function (ev) {
+        var d = ev.target.closest("button[data-del-it]");
+        if (d) { var id = d.getAttribute("data-del-it"); inv.items = inv.items.filter(function (x) { return x.id !== id; }); save(); all(); return; }
+        var t = ev.target.closest("button[data-tog-sp]");
+        if (t) {
+          var id2 = t.getAttribute("data-tog-sp"), it = inv.items.find(function (x) { return x.id === id2; });
+          if (!it) return;
+          if (Object.keys(it.split || {}).length) { it.split = {}; }
+          else {
+            var p = inv.roommates.length ? Number((100 / inv.roommates.length).toFixed(2)) : 100;
+            it.split = {}; inv.roommates.forEach(function (r) { it.split[r.id] = p; });
           }
+          save(); all();
+        }
+      });
+      document.getElementById("itemList").addEventListener("change", function (ev) {
+        if (!ev.target.classList.contains("i-sh")) return;
+        var i = Number(ev.target.closest("[data-ii]").getAttribute("data-ii"));
+        inv.items[i].isShared = ev.target.checked; save(); all();
+      });
+      document.getElementById("itemList").addEventListener("input", function (ev) {
+        if (ev.target.classList.contains("i-pct")) {
+          var it = inv.items.find(function (x) { return x.id === ev.target.getAttribute("data-iid"); });
+          if (it) { it.split = it.split || {}; it.split[ev.target.getAttribute("data-rid")] = parseFloat(ev.target.value) || 0; save(); renderPrev(); }
           return;
         }
-        var box = e.target.closest(".bill-box[data-item-idx]");
-        if (!box) return;
-        var idx = Number(box.getAttribute("data-item-idx"));
-        if (e.target.classList.contains("item-name-input")) {
-          invoice.items[idx].name = e.target.value;
-          persist();
-          renderPreview();
-        } else if (e.target.classList.contains("item-amount-input")) {
-          invoice.items[idx].amount = parseFloat(e.target.value) || 0;
-          persist();
-          renderPreview();
+        var box = ev.target.closest("[data-ii]"); if (!box) return;
+        var i = Number(box.getAttribute("data-ii"));
+        if (ev.target.classList.contains("i-name")) { inv.items[i].name = ev.target.value; save(); renderPrev(); }
+        if (ev.target.classList.contains("i-amt")) { inv.items[i].amount = parseFloat(ev.target.value) || 0; save(); renderPrev(); }
+      });
+
+      document.getElementById("mateList").addEventListener("click", function (ev) {
+        var s = ev.target.closest("button[data-share]"), cp = ev.target.closest("button[data-copy]");
+        var c = calc();
+        if (s) {
+          var m = msgFor(c.out[Number(s.getAttribute("data-share"))]);
+          if (navigator.share) navigator.share({ title: "RentShare", text: m }).catch(function () {});
+          else if (navigator.clipboard) navigator.clipboard.writeText(m).then(function () { toast("Copied"); });
+        } else if (cp) {
+          var m2 = msgFor(c.out[Number(cp.getAttribute("data-copy"))]);
+          if (navigator.clipboard) navigator.clipboard.writeText(m2).then(function () { toast("Copied"); });
         }
       });
 
-      // Event delegation for Breakdown cards
-      document.getElementById("roommateBreakdowns").addEventListener("click", function (e) {
-        var btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        var idx = Number(btn.getAttribute("data-idx"));
-        var data = computeSplitData();
-        var entry = data.perRoommate[idx];
-        if (!entry) return;
-        var msg = buildRoommateMessage(entry);
-        var action = btn.getAttribute("data-action");
-        if (action === "share-one") {
-          shareText("RentShare — " + invoice.month, msg, "Copied breakdown to clipboard");
-        } else if (action === "copy-one") {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(msg).then(function () {
-              showToast("Copied to clipboard");
-            });
-          }
-        }
-      });
+      if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+      if ("caches" in window) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
 
-      // Unregister any old service worker caches
-      if ("caches" in window) {
-        caches.keys().then(function (keys) {
-          keys.forEach(function (k) { caches.delete(k); });
-        }).catch(function () {});
+      function sync() {
+        document.getElementById("monthIn").value = inv.month || ym();
+        document.getElementById("notesIn").value = inv.notes || "";
       }
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.getRegistrations().then(function (regs) {
-          regs.forEach(function (r) { r.unregister(); });
-        }).catch(function () {});
-      }
-
-      var savedTheme = "light";
-      try { savedTheme = localStorage.getItem("rentshare_theme") || "light"; } catch (e) {}
-      applyTheme(savedTheme);
-      syncMetaInputs();
-      renderAll();
+      var th = "light"; try { th = localStorage.getItem("rs_theme") || "light"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", th);
+      document.getElementById("btnTheme").textContent = th === "dark" ? "☀️ Light" : "🌙 Dark";
+      sync(); all();
     })();
   </script>
 </body>
